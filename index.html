@@ -573,6 +573,14 @@
             white-space: nowrap;
         }
 
+        /* 手机、平板竖屏：压低顶部红条，避免占用过多显示区域（电脑横屏不受影响） */
+        @media (orientation: portrait) {
+            #main-page > header {
+                height: max(10vh, calc(env(safe-area-inset-top, 20px) + 52px));
+                min-height: 64px;
+            }
+        }
+
         /* 电脑等大屏：内容居中，最大宽度 1200px，两侧保持网站原本底色 */
         @media (min-width: 900px) {
             body, html { background: #FDFBF7; }
