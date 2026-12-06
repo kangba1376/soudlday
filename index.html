@@ -561,25 +561,20 @@
         #eula-exit-note button { background: #FDFBF7; color: var(--main-red); border: none; border-radius: 1rem; padding: 1.4vh 6%; font-weight: 800; font-size: 2vh; }
     </style>
     <style>
-        /* 电脑等大屏：限制为手机比例居中显示，避免内容横向铺满 */
+        /* 电脑等大屏：内容居中限宽 900px，两侧保持网站原本底色 */
         @media (min-width: 900px) {
-            body, html { background: radial-gradient(circle at 50% 25%, #7a170d 0%, #4A0D07 65%, #350803 100%); }
+            body, html { background: #FDFBF7; }
             .page-container,
             .full-overlay,
             #eula-overlay,
             #eula-exit-note {
-                left: calc(50% - 240px);
+                left: calc(50% - 450px);
                 right: auto;
-                width: 480px;
+                width: 900px;
             }
             .full-overlay { transform: none; }
             .full-overlay.show { transform: none; }
-            .page-container,
-            .full-overlay,
-            #eula-overlay,
-            #eula-exit-note {
-                box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
-            }
+            #starfield { left: calc(50% - 450px) !important; width: 900px !important; }
         }
     </style>
     <div id="eula-overlay">
