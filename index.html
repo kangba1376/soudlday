@@ -561,20 +561,45 @@
         #eula-exit-note button { background: #FDFBF7; color: var(--main-red); border: none; border-radius: 1rem; padding: 1.4vh 6%; font-weight: 800; font-size: 2vh; }
     </style>
     <style>
-        /* 电脑等大屏：内容居中限宽 900px，两侧保持网站原本底色 */
+        /* 电脑等大屏：内容居中，最大宽度 1200px，两侧保持网站原本底色 */
         @media (min-width: 900px) {
             body, html { background: #FDFBF7; }
             .page-container,
             .full-overlay,
             #eula-overlay,
             #eula-exit-note {
-                left: calc(50% - 450px);
+                left: calc(50% - min(600px, 50vw));
                 right: auto;
-                width: 900px;
+                width: min(1200px, 100vw);
             }
             .full-overlay { transform: none; }
             .full-overlay.show { transform: none; }
-            #starfield { left: calc(50% - 450px) !important; width: 900px !important; }
+            #starfield {
+                left: calc(50% - min(600px, 50vw)) !important;
+                width: min(1200px, 100vw) !important;
+            }
+
+            /* 藏文文字整体稍微缩小一点 */
+            #main-page header p.font-tibetan { font-size: clamp(1.1rem, 4.1vmin, 2rem); }
+            #main-page .app-card > div > span.font-tibetan { font-size: 1.65vmin; }
+            #tb-day { font-size: 2.55vh; }
+            #main-page main section > div p.font-tibetan { font-size: 2.25vmin; }
+            .zodiac-item span { font-size: 2.15vmin; }
+            #astro-banner-name-tb,
+            #birth-banner-name-tb { font-size: 3.6vh; }
+            .result-card h4.font-tibetan { font-size: 2.5vh; }
+            .result-card h4.font-tibetan.text-slate-400 { font-size: 2vh; }
+            .result-card span.font-tibetan { font-size: 2.5vh; }
+            .result-card span.font-tibetan.text-slate-400 { font-size: 2vh; }
+            .result-card .hint-box span.font-tibetan { font-size: 1.65vh; }
+            .next-btn span.font-tibetan { font-size: 2.15vh; }
+            #birth-year-page > div > p.font-tibetan { font-size: 1.65vh; }
+            .year-chip span.font-tibetan { font-size: 1.6vh; }
+            .year-chip span.font-tibetan + span.font-tibetan { font-size: 1.35vh; }
+            .eula-title.font-tibetan { font-size: 2.2vh; }
+            .eula-body .tb { font-size: 1.85vh; }
+            .eula-btns span.font-tibetan { font-size: 1.85vh; }
+            #eula-exit-note p.font-tibetan { font-size: 2vh; }
         }
     </style>
     <div id="eula-overlay">
