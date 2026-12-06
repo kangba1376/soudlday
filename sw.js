@@ -1,4 +1,4 @@
-const VERSION = 'soul-day-2026-12-06-13:30'; 
+const VERSION = 'soul-day-2026-12-06-14:05'; 
 const CACHE_NAME = `soulday-cache-${VERSION}`;
 
 const ASSETS = [

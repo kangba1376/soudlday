@@ -302,7 +302,7 @@
         }
 
         @media (orientation: landscape) {
-            header, .red-gradient.shrink-0 { height: 10vh !important; min-height: 50px !important; }
+            header, .red-gradient.shrink-0 { height: 12vh !important; min-height: 50px !important; }
             .zodiac-grid { gap: 0.8vmin; }
             .zodiac-icon-box { height: 65%; }
             .results-container { padding-bottom: 5px !important; }
@@ -317,8 +317,8 @@
     <div class="page-container" id="main-page">
         <header class="w-full relative flex items-center justify-center px-[4%] shrink-0 red-gradient rounded-b-[1rem] shadow-md h-[15vh] safe-top-padding">
             <div class="flex flex-col justify-center items-center">
-                <p class="font-tibetan text-[#E5C366] font-black text-[clamp(1.2rem,4.5vmin,2.2rem)]">བོད་ཀྱི་སྐར་རྩིས་རིག་པའི་ཤེས་བྱ།</p>
-                <p class="text-white/90 font-bold text-[clamp(0.8rem,2.8vmin,1.3rem)]">西藏天文历算知识</p>
+                <p class="site-title font-tibetan text-[#E5C366] font-black">བོད་ཀྱི་སྐར་རྩིས་རིག་པའི་ཤེས་བྱ།</p>
+                <p class="site-subtitle text-white/90 font-bold">西藏天文历算知识</p>
             </div>
             <img src="logo.png" class="absolute right-[4%] w-[60px] h-[40px] object-contain rounded-lg">
         </header>
@@ -561,6 +561,18 @@
         #eula-exit-note button { background: #FDFBF7; color: var(--main-red); border: none; border-radius: 1rem; padding: 1.4vh 6%; font-weight: 800; font-size: 2vh; }
     </style>
     <style>
+        /* 首页红条标题：藏文带上加字，缩小字号并加大行高，避免顶部被裁切、避免与汉语粘连 */
+        .site-title {
+            font-size: clamp(1.05rem, 3.2vmin, 1.6rem);
+            line-height: 1.4;
+        }
+        .site-subtitle {
+            font-size: clamp(0.72rem, 2.1vmin, 1.05rem);
+            line-height: 1.4;
+            margin-top: 0.9vh;
+            white-space: nowrap;
+        }
+
         /* 电脑等大屏：内容居中，最大宽度 1200px，两侧保持网站原本底色 */
         @media (min-width: 900px) {
             body, html { background: #FDFBF7; }
@@ -580,7 +592,6 @@
             }
 
             /* 藏文文字整体稍微缩小一点 */
-            #main-page header p.font-tibetan { font-size: clamp(1.1rem, 4.1vmin, 2rem); }
             #main-page .app-card > div > span.font-tibetan { font-size: 1.65vmin; }
             #tb-day { font-size: 2.55vh; }
             #main-page main section > div p.font-tibetan { font-size: 2.25vmin; }
