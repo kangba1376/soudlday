@@ -63,7 +63,7 @@
             flex-direction: column;
             width: 100%;
             height: 100vh;
-            height: 100lvh;
+            height: 100dvh;
             background-color: var(--bg);
             overflow: hidden;
             position: fixed;
@@ -214,7 +214,7 @@
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             flex-direction: column;
             height: 100vh;
-            height: 100lvh;
+            height: 100dvh;
             border: 4px solid var(--main-red);
             outline: 2px solid var(--gold);
             outline-offset: -6px;
@@ -674,6 +674,40 @@
                 try { if (window.chrome && window.chrome.webview) { window.chrome.webview.postMessage('quit'); } } catch (e) { }
                 setTimeout(function () { document.getElementById('eula-exit-note').style.display = 'flex'; }, 400);
             };
+        })();
+    </script>
+    <!-- 临时诊断（仅“主屏幕/独立模式”显示），定位 iOS 独立模式视口差异，定位后可删除 -->
+    <script>
+        (function () {
+            var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+            if (!standalone) return;
+            function envPx() {
+                var d = document.createElement('div');
+                d.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);';
+                document.body.appendChild(d);
+                var cs = getComputedStyle(d);
+                var r = { t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0, r: parseFloat(cs.paddingRight) || 0 };
+                d.remove();
+                return r;
+            }
+            var bar = document.createElement('div');
+            bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:999999;background:rgba(0,0,0,.88);color:#22ff55;font:11px/1.35 ui-monospace,monospace;padding:5px 6px;text-align:center;white-space:normal;word-break:break-all;';
+            function upd() {
+                var vv = window.visualViewport, e = envPx();
+                var pc = document.getElementById('main-page');
+                var ph = pc ? Math.round(pc.getBoundingClientRect().height) : '-';
+                bar.textContent = 'DBG ih=' + window.innerHeight + ' iw=' + window.innerWidth +
+                    ' vvh=' + (vv ? Math.round(vv.height) : '-') +
+                    ' ph=' + ph +
+                    ' sh=' + screen.height + ' sw=' + screen.width +
+                    ' dpr=' + window.devicePixelRatio +
+                    ' st=' + e.t + ' sb=' + e.b + ' sl=' + e.l + ' sr=' + e.r;
+            }
+            document.body.appendChild(bar);
+            upd();
+            window.addEventListener('resize', upd);
+            window.addEventListener('orientationchange', upd);
+            if (window.visualViewport) window.visualViewport.addEventListener('resize', upd);
         })();
     </script>
 </body>
