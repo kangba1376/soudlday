@@ -1,4 +1,4 @@
-const VERSION = 'soul-day-2026-12-08-09:30'; 
+const VERSION = 'soul-day-2026-12-08-18:20';
 const CACHE_NAME = `soulday-cache-${VERSION}`;
 
 const ASSETS = [
@@ -43,14 +43,32 @@ self.addEventListener('activate', (event) => {
   self.clients.claim(); // 立即取得页面的控制权
 });
 
-// 策略：缓存优先，如果没缓存再走网络
+// 策略：
+// 1) 打开页面（导航请求）走“网络优先”，保证每次都能拿到最新 index.html，避免一直显示旧缓存；
+// 2) 其它静态资源走“缓存优先”，没缓存再走网络。
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      // cache:'reload' 强制绕过浏览器 HTTP 缓存，直接从服务器取最新页面
+      fetch(req, { cache: 'reload' })
+        .then((networkResponse) => {
+          return caches.open(CACHE_NAME).then((cache) => {
+            cache.put(req, networkResponse.clone());
+            return networkResponse;
+          });
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request).then((networkResponse) => {
+    caches.match(req).then((response) => {
+      return response || fetch(req).then((networkResponse) => {
         return caches.open(CACHE_NAME).then((cache) => {
-          // 动态缓存新请求的资源
-          cache.put(event.request, networkResponse.clone());
+          cache.put(req, networkResponse.clone());
           return networkResponse;
         });
       });
