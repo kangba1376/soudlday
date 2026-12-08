@@ -73,6 +73,11 @@
             border-radius: 1rem;
         }
 
+        /* 主屏幕(独立模式)：只在最底部留约 6px 红底，其余与之前完全一致，顶部不变 */
+        @media (display-mode: standalone) {
+            .page-container, .full-overlay { border-bottom-width: 6px; }
+        }
+
         .safe-top-padding {
             padding-top: env(safe-area-inset-top, 20px);
         }
