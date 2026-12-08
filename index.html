@@ -676,6 +676,16 @@
             };
         })();
     </script>
+    <!-- 主屏幕(独立模式)专用：iOS 在该模式下 innerHeight 比屏幕少一个状态栏高度(约62px)，补回来铺满整屏 -->
+    <style>
+        @media (display-mode: standalone) {
+            .page-container,
+            .full-overlay {
+                height: calc(100vh + env(safe-area-inset-top, 0px));
+                height: calc(100dvh + env(safe-area-inset-top, 0px));
+            }
+        }
+    </style>
     <!-- 临时诊断（仅“主屏幕/独立模式”显示），定位 iOS 独立模式视口差异，定位后可删除 -->
     <script>
         (function () {
