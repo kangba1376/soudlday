@@ -45,6 +45,10 @@
         .font-tibetan { 
             font-family: 'TibetanCustom', 'Tibetan', 'Kailasa', 'Microsoft Himalaya', serif; 
             line-height: 1.2; 
+            /* 自定义藏文字体只有单一字重，禁止浏览器伪粗体，否则在 iOS 上会被横向涂抹导致发虚模糊 */
+            font-synthesis: none;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
         
         body, html { 
@@ -58,7 +62,9 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            height: 100%;
+            /* 使用动态视口高度，铺满整屏（含 iPhone 主屏幕独立模式），避免底部露出 body 的红色 */
+            height: 100vh;
+            height: 100dvh;
             background-color: var(--bg);
             overflow: hidden;
             position: fixed;
@@ -208,7 +214,8 @@
             transform: translateX(100%);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             flex-direction: column;
-            height: 100%;
+            height: 100vh;
+            height: 100dvh;
             border: 4px solid var(--main-red);
             outline: 2px solid var(--gold);
             outline-offset: -6px;
@@ -579,6 +586,10 @@
                 height: max(10vh, calc(env(safe-area-inset-top, 20px) + 52px));
                 min-height: 64px;
             }
+            /* 主内容底部预留安全区，避免卡片贴到 iPhone 底部 home 指示条 */
+            #main-page > main {
+                padding-bottom: calc(0.5vh + env(safe-area-inset-bottom, 0px));
+            }
         }
 
         /* 电脑等大屏：内容居中，最大宽度 1200px，两侧保持网站原本底色 */
@@ -588,15 +599,15 @@
             .full-overlay,
             #eula-overlay,
             #eula-exit-note {
-                left: calc(50% - min(600px, 50vw));
+                left: calc(50% - min(415px, 50vw));
                 right: auto;
-                width: min(1200px, 100vw);
+                width: min(830px, 100vw);
             }
             .full-overlay { transform: none; }
             .full-overlay.show { transform: none; }
             #starfield {
-                left: calc(50% - min(600px, 50vw)) !important;
-                width: min(1200px, 100vw) !important;
+                left: calc(50% - min(415px, 50vw)) !important;
+                width: min(830px, 100vw) !important;
             }
 
             /* 藏文文字整体稍微缩小一点 */
