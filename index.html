@@ -52,22 +52,18 @@
         }
         
         body, html { 
-            /* 外层底色与页面内容同色（米白），即使 iPhone 底部安全区留白也不会露出突兀的大红块 */
-            background-color: var(--bg); 
+            background-color: #8B1A10; 
             margin: 0; padding: 0;
             height: 100%; width: 100%;
             overflow: hidden; 
         }
-        html { height: -webkit-fill-available; }
-        body { min-height: 100vh; min-height: -webkit-fill-available; }
 
         .page-container {
             display: flex;
             flex-direction: column;
             width: 100%;
-            /* 用 inset:0 让固定定位容器铺满真实可视区；min-height 兜底 iPhone 独立模式 */
-            min-height: 100vh;
-            min-height: 100dvh;
+            height: 100vh;
+            height: 100dvh;
             background-color: var(--bg);
             overflow: hidden;
             position: fixed;
@@ -217,8 +213,8 @@
             transform: translateX(100%);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             flex-direction: column;
-            min-height: 100vh;
-            min-height: 100dvh;
+            height: 100vh;
+            height: 100dvh;
             border: 4px solid var(--main-red);
             outline: 2px solid var(--gold);
             outline-offset: -6px;
